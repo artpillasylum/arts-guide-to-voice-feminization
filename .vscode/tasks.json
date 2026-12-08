@@ -1,0 +1,50 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Build Book",
+			"type": "shell",
+			"command": "mdbook",
+			"args": ["build"],
+			"group": {
+				"kind": "build",
+				"isDefault": true
+			},
+			"presentation": {
+				"reveal": "always"
+			},
+			"problemMatcher": []
+		},
+		{
+			"label": "Watch and Serve",
+			"type": "shell",
+			"command": "mdbook",
+			"args": ["serve", "--hostname", "0.0.0.0", "--open"],
+			"presentation": {
+				"reveal": "always"
+			},
+			"problemMatcher": [],
+			"runOptions": {
+				"runOn": "folderOpen"
+			}
+		},
+		{
+			"label": "Clean Build",
+			"type": "shell",
+			"command": "rm",
+			"args": ["-rf", "book"],
+			"presentation": {
+				"reveal": "silent"
+			},
+			"problemMatcher": []
+		},
+		{
+			"label": "Clean and Build",
+			"dependsOn": ["Clean Build", "Build Book"],
+			"dependsOrder": "sequence",
+			"group": {
+				"kind": "build"
+			}
+		}
+	]
+}

@@ -1,0 +1,15 @@
+[book]
+title = "Art's Guide to Voice Feminization"
+authors = ["artpillasylum"]
+description = "A comprehensive guide to voice feminization techniques"
+language = "en"
+
+[output.html]
+default-theme = "light"
+preferred-dark-theme = "navy"
+
+[output.html.search]
+enable = true
+
+[build]
+build-dir = "book"
