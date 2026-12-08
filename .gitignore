@@ -1,0 +1,8 @@
+# mdBook build output
+/book/
+
+# Rust
+/target/
+Cargo.lock
+**/*.rs.bk
+*.pdb

@@ -1,0 +1,33 @@
+{
+	"name": "mdBook Development",
+	"image": "mcr.microsoft.com/devcontainers/rust:1-1-bullseye",
+	"features": {
+		"ghcr.io/devcontainers/features/github-cli:1": {}
+	},
+	"postCreateCommand": "cargo install --locked mdbook",
+	"customizations": {
+		"vscode": {
+			"extensions": [
+				"rust-lang.rust-analyzer",
+				"tamasfe.even-better-toml",
+				"yzhang.markdown-all-in-one",
+				"DavidAnson.vscode-markdownlint"
+			],
+			"settings": {
+				"[markdown]": {
+					"editor.defaultFormatter": "esbenp.prettier-vscode",
+					"editor.formatOnSave": true
+				}
+			}
+		}
+	},
+	"forwardPorts": [
+		3000
+	],
+	"portsAttributes": {
+		"3000": {
+			"label": "mdBook Preview",
+			"onAutoForward": "notify"
+		}
+	}
+}

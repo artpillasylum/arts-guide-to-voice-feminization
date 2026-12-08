@@ -1,0 +1,50 @@
+name: mdBook Build and Deploy
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install mdBook
+        run: |
+          mkdir mdbook
+          curl --proto '=https' --tlsv1.2 -sSL https://github.com/rust-lang/mdBook/releases/download/v0.4.37/mdBook-v0.4.37-x86_64-unknown-linux-gnu.tar.gz | tar -xz --directory=./mdbook
+          echo `pwd`/mdbook >> $GITHUB_PATH
+
+      - name: Build book
+        run: mdbook build
+
+      - name: Deploy to gh-pages branch
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
+          # Create or switch to gh-pages branch
+          git fetch origin gh-pages --depth=1 2>/dev/null || true
+          git checkout --orphan gh-pages || git checkout gh-pages
+
+          # Remove all files except .git
+          git rm -rf . || true
+
+          # Copy built book files
+          cp -r book/* .
+
+          # Create .nojekyll to disable Jekyll processing
+          touch .nojekyll
+
+          # Commit and push
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "Deploy mdBook on $(date -u +'%Y-%m-%dT%H:%M:%SZ')"
+            git push origin gh-pages -f
+          fi
